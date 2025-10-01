@@ -43,50 +43,25 @@ class GameEngine {
         const loadingScreen = document.getElementById('loading-screen');
         const mainMenu = document.getElementById('main-menu');
         
-        // Enhanced loading with real progress tracking
-        const loadingSteps = [
-            { name: 'Initializing game engine...', progress: 20 },
-            { name: 'Loading realistic images...', progress: 40 },
-            { name: 'Setting up audio system...', progress: 60 },
-            { name: 'Preparing game content...', progress: 80 },
-            { name: 'Ready to save the planet!', progress: 100 }
-        ];
+        console.log('🚀 Starting immediate load sequence...');
         
-        let currentStep = 0;
+        // Immediate progress to 100%
+        if (loadingProgress) {
+            loadingProgress.style.width = '100%';
+        }
         
-        const updateProgress = () => {
-            if (currentStep < loadingSteps.length) {
-                const step = loadingSteps[currentStep];
-                
-                // Update progress bar
-                loadingProgress.style.width = `${step.progress}%`;
-                
-                // Update loading text
-                const loadingText = document.querySelector('.loading-content p');
-                if (loadingText) {
-                    loadingText.textContent = step.name;
-                }
-                
-                console.log(`📊 Loading: ${step.name} (${step.progress}%)`);
-                
-                currentStep++;
-                
-                // Continue to next step
-                if (currentStep < loadingSteps.length) {
-                    setTimeout(updateProgress, 800 + Math.random() * 400);
-                } else {
-                    // Loading complete
-                    setTimeout(() => {
-                        loadingScreen.classList.remove('active');
-                        mainMenu.classList.add('active');
-                        console.log('✅ Loading complete, main menu should be visible');
-                    }, 500);
-                }
-            }
-        };
+        // Update loading text
+        const loadingText = document.querySelector('.loading-content p');
+        if (loadingText) {
+            loadingText.textContent = 'Ready to save the planet!';
+        }
         
-        // Start the loading process
-        setTimeout(updateProgress, 300);
+        // Transition to main menu immediately
+        setTimeout(() => {
+            if (loadingScreen) loadingScreen.classList.remove('active');
+            if (mainMenu) mainMenu.classList.add('active');
+            console.log('✅ Game loaded - main menu visible');
+        }, 500); // Minimal delay for smooth transition
     }
 
     setupEventListeners() {
@@ -102,21 +77,6 @@ class GameEngine {
         document.getElementById('settings-btn').addEventListener('click', () => {
             this.showScreen('settings');
         });
-
-        // Emergency menu access
-        document.getElementById('force-menu-btn').addEventListener('click', () => {
-            this.showScreen('main-menu');
-            document.getElementById('emergency-menu').style.display = 'none';
-        });
-
-        // Show emergency menu after 10 seconds if no screen is active
-        setTimeout(() => {
-            const activeScreens = document.querySelectorAll('.screen.active');
-            if (activeScreens.length === 0) {
-                document.getElementById('emergency-menu').style.display = 'block';
-                console.log('Emergency menu activated - no active screens detected');
-            }
-        }, 10000);
 
         // How to play screen
         document.getElementById('back-to-menu-btn').addEventListener('click', () => {
@@ -155,34 +115,139 @@ class GameEngine {
     }
 
     startGame() {
-        console.log('🎮 Starting game...');
-        console.log('Current scene:', this.currentScene);
-        console.log('Scene data:', this.gameData.scenes[this.currentScene]);
+        console.log('🎮 Starting game immediately...');
         
         this.gameStarted = true;
         this.showScreen('game-screen');
         this.showHUD();
         
-        // Ensure scene manager is ready before loading scene
-        if (this.sceneManager) {
-            // Add a small delay to ensure screen transition is complete
-            setTimeout(() => {
-                this.sceneManager.loadScene(this.currentScene);
-            }, 100);
-        } else {
-            console.error('Scene manager not initialized!');
+        // Create immediate, accessible game content
+        this.createImmediateGameContent();
+        
+        // Update HUD
+        this.updateHUD();
+        
+        // Start audio
+        if (this.audioManager) {
+            this.audioManager.playBackgroundMusic();
         }
         
-        this.audioManager.playBackgroundMusic();
+        console.log('✅ Game started successfully - should be immediately accessible');
+    }
+    
+    createImmediateGameContent() {
+        const sceneContainer = document.getElementById('scene-container');
+        if (!sceneContainer) {
+            console.error('Scene container not found!');
+            return;
+        }
         
-        // Fallback: If scene doesn't load after 2 seconds, create a simple default scene
-        setTimeout(() => {
-            const sceneContainer = document.getElementById('scene-container');
-            if (!sceneContainer.children.length) {
-                console.warn('Scene failed to load, creating fallback scene');
-                this.createFallbackScene();
-            }
-        }, 2000);
+        // Clear any existing content
+        sceneContainer.innerHTML = '';
+        
+        // Create immediately accessible game content
+        sceneContainer.innerHTML = `
+            <div class="immediate-game" style="
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: linear-gradient(to bottom, #87CEEB 0%, #98FB98 100%);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                z-index: 10;
+            ">
+                <div class="game-content" style="
+                    text-align: center;
+                    max-width: 800px;
+                    width: 90%;
+                    padding: 2rem;
+                    background: rgba(255, 255, 255, 0.95);
+                    border-radius: 20px;
+                    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+                    border: 2px solid #4CAF50;
+                ">
+                    <h1 style="font-size: 2.5rem; margin-bottom: 1rem; color: #2C3E50;">🏠 Welcome Home, Climate Hero!</h1>
+                    <p style="font-size: 1.2rem; margin-bottom: 2rem; color: #34495E; line-height: 1.6;">
+                        Your climate adventure begins at home! Every choice you make can help save our planet. 
+                        Start by choosing an eco-friendly action:
+                    </p>
+                    
+                    <div style="display: flex; flex-direction: column; gap: 1rem; max-width: 500px; margin: 0 auto;">
+                        <button onclick="window.CarbonHeroGame.makeChoice('energy')" style="
+                            padding: 1.2rem 2rem;
+                            font-size: 1.1rem;
+                            background: #4CAF50;
+                            color: white;
+                            border: none;
+                            border-radius: 10px;
+                            cursor: pointer;
+                            transition: all 0.3s;
+                            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+                        " onmouseover="this.style.background='#45a049'; this.style.transform='translateY(-2px)'" 
+                           onmouseout="this.style.background='#4CAF50'; this.style.transform='translateY(0)'">
+                            💡 Switch to LED Bulbs (+10 Carbon Points)
+                        </button>
+                        
+                        <button onclick="window.CarbonHeroGame.makeChoice('transport')" style="
+                            padding: 1.2rem 2rem;
+                            font-size: 1.1rem;
+                            background: #2196F3;
+                            color: white;
+                            border: none;
+                            border-radius: 10px;
+                            cursor: pointer;
+                            transition: all 0.3s;
+                            box-shadow: 0 4px 15px rgba(33, 150, 243, 0.3);
+                        " onmouseover="this.style.background='#1976D2'; this.style.transform='translateY(-2px)'" 
+                           onmouseout="this.style.background='#2196F3'; this.style.transform='translateY(0)'">
+                            🚲 Bike to Work This Week (+15 Carbon Points)
+                        </button>
+                        
+                        <button onclick="window.CarbonHeroGame.makeChoice('quiz')" style="
+                            padding: 1.2rem 2rem;
+                            font-size: 1.1rem;
+                            background: #FF9800;
+                            color: white;
+                            border: none;
+                            border-radius: 10px;
+                            cursor: pointer;
+                            transition: all 0.3s;
+                            box-shadow: 0 4px 15px rgba(255, 152, 0, 0.3);
+                        " onmouseover="this.style.background='#F57C00'; this.style.transform='translateY(-2px)'" 
+                           onmouseout="this.style.background='#FF9800'; this.style.transform='translateY(0)'">
+                            🧠 Take Climate Quiz (+20 Carbon Points)
+                        </button>
+                        
+                        <button onclick="window.CarbonHeroGame.showScreen('main-menu')" style="
+                            padding: 1rem 2rem;
+                            font-size: 1rem;
+                            background: #9E9E9E;
+                            color: white;
+                            border: none;
+                            border-radius: 8px;
+                            cursor: pointer;
+                            margin-top: 1rem;
+                        ">
+                            ← Back to Main Menu
+                        </button>
+                    </div>
+                    
+                    <div style="margin-top: 2rem; padding: 1rem; background: rgba(76, 175, 80, 0.1); border-radius: 10px;">
+                        <p style="color: #4CAF50; font-weight: bold; margin: 0;">
+                            🌍 Current Carbon Score: <span id="current-score">${this.carbonScore}</span>/100
+                        </p>
+                        <p style="color: #666; font-size: 0.9rem; margin: 0.5rem 0 0;">
+                            Higher scores mean better environmental impact!
+                        </p>
+                    </div>
+                </div>
+            </div>
+        `;
+        
+        console.log('✅ Immediate game content created and should be visible');
     }
 
     showScreen(screenId) {
@@ -298,6 +363,49 @@ class GameEngine {
         
         // Save game state
         this.saveGameState();
+    }
+    
+    makeChoice(choiceType) {
+        const choices = {
+            energy: {
+                points: 10,
+                message: 'Great choice! LED bulbs use 75% less energy than traditional bulbs and last 25 times longer. You\'re helping reduce electricity demand and carbon emissions!'
+            },
+            transport: {
+                points: 15,
+                message: 'Excellent! Biking instead of driving for one week can save about 20 pounds of CO2 emissions. Plus you\'ll get great exercise and save money on gas!'
+            },
+            quiz: {
+                points: 20,
+                message: 'Amazing! Learning about climate science helps you make better environmental decisions. Knowledge is power for positive change!'
+            }
+        };
+        
+        const choice = choices[choiceType];
+        if (choice) {
+            // Update score
+            this.carbonScore = Math.min(100, this.carbonScore + choice.points);
+            this.updateHUD();
+            
+            // Update score display in game
+            const scoreElement = document.getElementById('current-score');
+            if (scoreElement) {
+                scoreElement.textContent = this.carbonScore;
+            }
+            
+            // Show success message
+            alert(`🌟 ${choice.message}\n\n+${choice.points} Carbon Points earned!\nTotal Score: ${this.carbonScore}/100`);
+            
+            // Save progress
+            this.saveGameState();
+            
+            // Show celebration if high score
+            if (this.carbonScore >= 80) {
+                setTimeout(() => {
+                    alert('🎉 Congratulations! You\'re becoming a true Climate Hero! Your high score shows you understand how to make a positive environmental impact!');
+                }, 1000);
+            }
+        }
     }
 
     createFallbackScene() {

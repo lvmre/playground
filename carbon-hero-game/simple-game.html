@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carbon Hero - Climate Adventure Game</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; overflow: hidden; }
+        .screen { position: fixed; top: 0; left: 0; width: 100%; height: 100%; }
+        #main-menu { background: linear-gradient(to bottom, #87CEEB 0%, #98FB98 100%); }
+        #game-screen { background: linear-gradient(to bottom, #87CEEB 0%, #98FB98 100%); display: none; }
+        .center { display: flex; align-items: center; justify-content: center; height: 100%; }
+        .content { background: rgba(255,255,255,0.95); padding: 3rem; border-radius: 20px; text-align: center; max-width: 600px; margin: 2rem; }
+        button { padding: 1.2rem 2rem; font-size: 1.1rem; border: none; border-radius: 10px; cursor: pointer; margin: 0.5rem; transition: transform 0.2s; }
+        button:hover { transform: scale(1.05); }
+        .primary { background: #4CAF50; color: white; }
+        .secondary { background: #2196F3; color: white; }
+        .warning { background: #FF9800; color: white; }
+        .gray { background: #9E9E9E; color: white; }
+        .hud { position: fixed; top: 20px; left: 20px; background: rgba(0,0,0,0.8); color: white; padding: 1rem; border-radius: 10px; z-index: 1000; }
+        .choices { display: flex; flex-direction: column; gap: 1rem; max-width: 500px; margin: 2rem auto; }
+        .tip { margin-top: 2rem; padding: 1rem; background: rgba(76,175,80,0.1); border-radius: 10px; color: #4CAF50; }
+    </style>
+</head>
+<body>
+    <!-- Main Menu -->
+    <div id="main-menu" class="screen">
+        <div class="center">
+            <div class="content">
+                <h1 style="font-size: 3rem; margin-bottom: 1rem; color: #2C3E50;">🌍 Carbon Hero</h1>
+                <p style="font-size: 1.2rem; margin-bottom: 2rem; color: #34495E;">Your Climate Adventure Begins</p>
+                <button onclick="startGame()" class="primary">🚀 Start Adventure</button>
+                <br>
+                <button onclick="showHelp()" class="secondary">📖 How to Play</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="game-screen" class="screen">
+        <div class="hud">
+            <span id="score-display">🌱 Carbon Score: 50</span>
+        </div>
+        
+        <div class="center">
+            <div class="content">
+                <h1 style="font-size: 2.5rem; margin-bottom: 1rem; color: #2C3E50;">🏠 Welcome Home, Climate Hero!</h1>
+                <p style="font-size: 1.1rem; margin-bottom: 1rem; color: #34495E; line-height: 1.6;">
+                    Your climate adventure begins at home! Every choice you make can help save our planet. Choose an eco-friendly action:
+                </p>
+                
+                <div class="choices">
+                    <button onclick="makeChoice('energy', 10)" class="primary">
+                        💡 Switch to LED Bulbs (+10 Points)
+                    </button>
+                    
+                    <button onclick="makeChoice('transport', 15)" class="secondary">
+                        🚗 Bike to Work (+15 Points)
+                    </button>
+                    
+                    <button onclick="makeChoice('quiz', 20)" class="warning">
+                        🧠 Take Climate Quiz (+20 Points)
+                    </button>
+                    
+                    <button onclick="backToMenu()" class="gray">
+                        ← Back to Menu
+                    </button>
+                </div>
+                
+                <div class="tip">
+                    <strong>🌍 Your actions matter!</strong> Every choice helps fight climate change.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let carbonScore = 50;
+        
+        function startGame() {
+            document.getElementById('main-menu').style.display = 'none';
+            document.getElementById('game-screen').style.display = 'block';
+        }
+        
+        function backToMenu() {
+            document.getElementById('game-screen').style.display = 'none';
+            document.getElementById('main-menu').style.display = 'block';
+        }
+        
+        function makeChoice(type, points) {
+            carbonScore = Math.min(100, carbonScore + points);
+            document.getElementById('score-display').textContent = `🌱 Carbon Score: ${carbonScore}`;
+            
+            const messages = {
+                energy: 'Great choice! LED bulbs use 75% less energy than traditional bulbs and last 25 times longer.',
+                transport: 'Excellent! Biking reduces CO2 emissions and improves your health. A win-win!',
+                quiz: 'Amazing! Learning about climate science helps you make better environmental decisions.'
+            };
+            
+            alert(`🌟 ${messages[type]}\n\n+${points} Carbon Points earned!\nTotal Score: ${carbonScore}/100`);
+            
+            if (carbonScore >= 80) {
+                setTimeout(() => {
+                    alert('🎉 Congratulations! You\'re becoming a true Climate Hero! Your high score shows you understand how to make a positive environmental impact.');
+                }, 1000);
+            }
+        }
+        
+        function showHelp() {
+            alert(`🎮 How to Play Carbon Hero:
+
+1. Click "Start Adventure" to begin
+2. Choose eco-friendly actions to earn carbon points
+3. Learn about climate science with each choice
+4. Try to reach 100 carbon points!
+
+💡 LED Bulbs: Learn about energy efficiency
+🚗 Bike to Work: Discover green transportation  
+🧠 Climate Quiz: Test your environmental knowledge
+
+Goal: Make sustainable choices and become a Climate Hero!`);
+        }
+    </script>
+</body>
+</html>

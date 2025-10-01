@@ -293,16 +293,6 @@
                     }
                 }
                 break;
-                
-            case 'F1':
-                // Emergency: Force show main menu
-                event.preventDefault();
-                if (game) {
-                    game.showScreen('main-menu');
-                    document.getElementById('emergency-menu').style.display = 'none';
-                    console.log('F1 pressed: Forced main menu to show');
-                }
-                break;
         }
     }
     

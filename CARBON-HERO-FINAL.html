@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carbon Hero - Climate Game</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background: linear-gradient(135deg, #74b9ff, #0dff98); 
+            min-height: 100vh; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+        }
+        .game-container { 
+            background: white; 
+            padding: 40px; 
+            border-radius: 20px; 
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1); 
+            max-width: 500px; 
+            width: 90%; 
+            text-align: center; 
+        }
+        h1 { color: #2d3436; margin-bottom: 10px; font-size: 2.5rem; }
+        .subtitle { color: #636e72; margin-bottom: 30px; font-size: 1.1rem; }
+        .score { 
+            background: #00b894; 
+            color: white; 
+            padding: 15px; 
+            border-radius: 10px; 
+            margin-bottom: 30px; 
+            font-size: 1.5rem; 
+            font-weight: bold; 
+        }
+        .action-btn { 
+            display: block; 
+            width: 100%; 
+            margin: 15px 0; 
+            padding: 20px; 
+            border: none; 
+            border-radius: 10px; 
+            font-size: 1.1rem; 
+            cursor: pointer; 
+            transition: all 0.3s ease; 
+            color: white; 
+            font-weight: bold; 
+        }
+        .btn-energy { background: #fdcb6e; }
+        .btn-transport { background: #6c5ce7; }
+        .btn-quiz { background: #fd79a8; }
+        .btn-reset { background: #74b9ff; margin-top: 30px; }
+        .action-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(0,0,0,0.2); }
+        .message { 
+            margin: 20px 0; 
+            padding: 15px; 
+            background: #d1f2eb; 
+            border-radius: 8px; 
+            color: #00695c; 
+            font-weight: bold; 
+            display: none; 
+        }
+        .celebration { 
+            background: #fff3cd; 
+            border: 2px solid #ffc107; 
+            color: #856404; 
+        }
+    </style>
+</head>
+<body>
+    <div class="game-container">
+        <h1>🌍 Carbon Hero</h1>
+        <p class="subtitle">Save the planet, one choice at a time!</p>
+        
+        <div class="score">
+            🌱 Carbon Score: <span id="current-score">50</span>/100
+        </div>
+        
+        <button class="action-btn btn-energy" onclick="takeAction('energy', 10)">
+            💡 Switch to LED Bulbs (+10 points)
+        </button>
+        
+        <button class="action-btn btn-transport" onclick="takeAction('transport', 15)">
+            🚲 Bike to Work (+15 points)
+        </button>
+        
+        <button class="action-btn btn-quiz" onclick="takeAction('quiz', 20)">
+            🧠 Climate Knowledge Quiz (+20 points)
+        </button>
+        
+        <div id="feedback-message" class="message"></div>
+        
+        <button class="action-btn btn-reset" onclick="resetGame()">
+            🔄 Start New Adventure
+        </button>
+    </div>
+
+    <script>
+        let carbonScore = 50;
+        const maxScore = 100;
+        
+        const actionMessages = {
+            energy: "🌟 Excellent choice! LED bulbs use 75% less energy than traditional bulbs and last 25 times longer. You're making a real difference!",
+            transport: "🚴‍♀️ Amazing! Cycling to work reduces CO2 emissions by up to 2.6 tons per year and improves your health. Keep it up!",
+            quiz: "🧠 Fantastic! Learning about climate science empowers you to make informed decisions. Knowledge is power for change!"
+        };
+        
+        function takeAction(actionType, points) {
+            // Update score
+            carbonScore = Math.min(maxScore, carbonScore + points);
+            
+            // Update display
+            document.getElementById('current-score').textContent = carbonScore;
+            
+            // Show feedback
+            const messageDiv = document.getElementById('feedback-message');
+            messageDiv.textContent = actionMessages[actionType];
+            messageDiv.style.display = 'block';
+            
+            // Check for completion
+            if (carbonScore >= maxScore) {
+                setTimeout(() => {
+                    messageDiv.textContent = "🎉 CONGRATULATIONS! You've become a true Climate Hero! You've reached maximum carbon efficiency and are making a real impact on our planet!";
+                    messageDiv.className = 'message celebration';
+                    messageDiv.style.display = 'block';
+                }, 1000);
+            }
+            
+            // Auto-hide message after 5 seconds
+            setTimeout(() => {
+                if (!messageDiv.classList.contains('celebration')) {
+                    messageDiv.style.display = 'none';
+                }
+            }, 5000);
+        }
+        
+        function resetGame() {
+            carbonScore = 50;
+            document.getElementById('current-score').textContent = carbonScore;
+            const messageDiv = document.getElementById('feedback-message');
+            messageDiv.style.display = 'none';
+            messageDiv.className = 'message';
+        }
+        
+        // Initialize game
+        console.log('🌍 Carbon Hero Game Loaded Successfully!');
+    </script>
+</body>
+</html>

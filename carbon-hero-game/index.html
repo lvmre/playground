@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carbon Hero - Climate Adventure Game</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="game-container">
+        <!-- Loading Screen -->
+        <div id="loading-screen" class="screen active">
+            <div class="loading-content">
+                <h1>🌍 Carbon Hero</h1>
+                <div class="loading-bar">
+                    <div class="loading-progress"></div>
+                </div>
+                <p>Loading your climate adventure...</p>
+            </div>
+        </div>
+
+        <!-- Main Menu -->
+        <div id="main-menu" class="screen">
+            <div class="menu-background">
+                <div class="climate-scene">
+                    <div class="clouds"></div>
+                    <div class="trees"></div>
+                    <div class="city-skyline"></div>
+                </div>
+            </div>
+            <div class="menu-content">
+                <h1 class="game-title">🌍 Carbon Hero</h1>
+                <p class="game-subtitle">Your Climate Adventure Begins</p>
+                <div class="menu-buttons">
+                    <button id="start-game-btn" class="btn btn-primary">Start Adventure</button>
+                    <button id="how-to-play-btn" class="btn btn-secondary">How to Play</button>
+                    <button id="settings-btn" class="btn btn-secondary">Settings</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game HUD -->
+        <div id="game-hud" class="hud hidden">
+            <div class="hud-top">
+                <div class="carbon-meter">
+                    <span class="carbon-label">🌱 Carbon Score:</span>
+                    <div class="carbon-bar">
+                        <div class="carbon-progress" id="carbon-progress"></div>
+                    </div>
+                    <span id="carbon-value">0</span>
+                </div>
+                <div class="level-info">
+                    <span id="current-level">Home Base</span>
+                </div>
+                <div class="badges">
+                    <div id="badges-container"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="game-screen" class="screen">
+            <div id="scene-container">
+                <!-- Dynamic scene content will be loaded here -->
+            </div>
+            
+            <!-- Dialogue System -->
+            <div id="dialogue-box" class="dialogue-box hidden">
+                <div class="character-portrait">
+                    <img id="character-image" src="" alt="Character">
+                </div>
+                <div class="dialogue-content">
+                    <h3 id="character-name"></h3>
+                    <p id="dialogue-text"></p>
+                    <div id="dialogue-choices" class="choices-container"></div>
+                    <button id="continue-btn" class="btn btn-primary hidden">Continue</button>
+                </div>
+            </div>
+
+            <!-- Quiz Battle Interface -->
+            <div id="quiz-battle" class="quiz-battle hidden">
+                <div class="quiz-header">
+                    <h2>⚡ Climate Challenge</h2>
+                    <div class="timer">
+                        <span id="timer-text">30</span>
+                    </div>
+                </div>
+                <div class="quiz-content">
+                    <h3 id="quiz-question"></h3>
+                    <div id="quiz-options" class="quiz-options"></div>
+                </div>
+                <div class="quiz-feedback" id="quiz-feedback"></div>
+            </div>
+
+            <!-- Progress Overlay -->
+            <div id="progress-overlay" class="progress-overlay hidden">
+                <div class="progress-content">
+                    <h2 id="progress-title"></h2>
+                    <p id="progress-description"></p>
+                    <div class="achievements">
+                        <div id="new-badges"></div>
+                    </div>
+                    <button id="continue-adventure-btn" class="btn btn-primary">Continue Adventure</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- How to Play Screen -->
+        <div id="how-to-play" class="screen">
+            <div class="info-content">
+                <h2>🎮 How to Play</h2>
+                <div class="instructions">
+                    <div class="instruction-item">
+                        <h3>🌍 Your Mission</h3>
+                        <p>Navigate through different environments and make decisions that impact the planet's carbon footprint. Your choices matter!</p>
+                    </div>
+                    <div class="instruction-item">
+                        <h3>💫 Carbon Score</h3>
+                        <p>Track your environmental impact with the carbon meter. Positive actions increase your score, negative actions decrease it.</p>
+                    </div>
+                    <div class="instruction-item">
+                        <h3>⚡ Climate Challenges</h3>
+                        <p>Answer quiz questions correctly to earn bonuses and unlock new areas. Learn real climate science through gameplay!</p>
+                    </div>
+                    <div class="instruction-item">
+                        <h3>🏆 Achievements</h3>
+                        <p>Earn badges for your environmental achievements and unlock new levels as you progress.</p>
+                    </div>
+                </div>
+                <button id="back-to-menu-btn" class="btn btn-primary">Back to Menu</button>
+            </div>
+        </div>
+
+        <!-- Settings Screen -->
+        <div id="settings" class="screen">
+            <div class="settings-content">
+                <h2>⚙️ Settings</h2>
+                <div class="setting-item">
+                    <label for="volume-slider">🔊 Sound Volume</label>
+                    <input type="range" id="volume-slider" min="0" max="100" value="50">
+                </div>
+                <div class="setting-item">
+                    <label for="difficulty-select">🎯 Difficulty</label>
+                    <select id="difficulty-select">
+                        <option value="easy">Easy</option>
+                        <option value="normal" selected>Normal</option>
+                        <option value="hard">Hard</option>
+                    </select>
+                </div>
+                <div class="setting-item">
+                    <label>
+                        <input type="checkbox" id="colorblind-mode"> 
+                        🎨 Colorblind Friendly Mode
+                    </label>
+                </div>
+                <button id="save-settings-btn" class="btn btn-primary">Save Settings</button>
+                <button id="back-from-settings-btn" class="btn btn-secondary">Back</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Audio Elements -->
+    <audio id="background-music" loop>
+        <source src="assets/audio/background.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="success-sound">
+        <source src="assets/audio/success.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="error-sound">
+        <source src="assets/audio/error.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Scripts -->
+    <script src="js/gameData.js"></script>
+    <script src="js/gameEngine.js"></script>
+    <script src="js/sceneManager.js"></script>
+    <script src="js/dialogueSystem.js"></script>
+    <script src="js/quizSystem.js"></script>
+    <script src="js/audioManager.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

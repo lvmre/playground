@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dev Workspace · Landing</title>
+    <meta name="description"
+        content="Simple landing page to showcase what's in dev, preview options, architecture and docs for the workspace." />
+    <style>
+        :root {
+            --bg: #0b0c10;
+            --elev: #12151b;
+            --text: #e6edf3;
+            --muted: #9aa4b2;
+            --brand: #6ee7b7;
+            /* mint */
+            --brand-2: #60a5fa;
+            /* blue */
+            --danger: #f87171;
+            --ok: #34d399;
+            --warn: #fbbf24;
+            --card: #0f1319;
+            --border: #1f2833;
+            --shadow: 0 10px 30px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .02);
+            --radius: 18px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            height: 100%;
+        }
+
+        body {
+            margin: 0;
+            font: 16px/1.5 system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+            color: var(--text);
+            background: radial-gradient(1200px 600px at 10% 0%, rgba(96, 165, 250, .08), transparent 60%),
+                radial-gradient(1000px 500px at 90% 10%, rgba(110, 231, 183, .07), transparent 60%),
+                var(--bg);
+        }
+
+        a {
+            color: var(--brand-2);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            backdrop-filter: blur(8px);
+            background: linear-gradient(to bottom, rgba(11, 12, 16, .85), rgba(11, 12, 16, .6));
+            border-bottom: 1px solid var(--border);
+        }
+
+        .wrap {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .row {
+            display: grid;
+            gap: 20px;
+        }
+
+        @media (min-width: 900px) {
+            .row.cols-3 {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (min-width: 700px) {
+            .row.cols-2 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 10px;
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, .03), rgba(0, 0, 0, .08));
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .hero {
+            display: grid;
+            gap: 16px;
+            padding: 40px 0 16px;
+        }
+
+        .hero h1 {
+            font-size: clamp(28px, 4vw, 46px);
+            margin: 0;
+            letter-spacing: .2px;
+        }
+
+        .hero p.lead {
+            color: var(--muted);
+            margin: 0;
+            max-width: 70ch;
+        }
+
+        .card {
+            background: linear-gradient(180deg, rgba(255, 255, 255, .02), rgba(0, 0, 0, .1));
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 18px;
+        }
+
+        .card h3 {
+            margin: 0 0 8px;
+            font-size: 18px;
+            letter-spacing: .2px;
+        }
+
+        .card p {
+            margin: 0;
+            color: var(--muted);
+        }
+
+        .kpi {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 999px;
+            background: var(--ok);
+            box-shadow: 0 0 0 4px rgba(52, 211, 153, .12);
+        }
+
+        .tabs {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 10px 14px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: var(--elev);
+            color: var(--muted);
+            cursor: pointer;
+            transition: .15s transform;
+        }
+
+        .tab-btn[aria-selected="true"] {
+            color: var(--text);
+            background: #11161d;
+            border-color: #1c2430;
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .03);
+        }
+
+        .tab-btn:active {
+            transform: translateY(1px);
+        }
+
+        .tab-panel {
+            display: none;
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
+
+        .code {
+            position: relative;
+            background: #0a0e14;
+            color: #e6edf3;
+            border: 1px solid #1e2430;
+            border-radius: 14px;
+            padding: 14px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+            font-size: 13px;
+            overflow: auto;
+        }
+
+        .code .copy {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            font-size: 12px;
+            border: 1px solid var(--border);
+            background: #0f141b;
+            color: var(--muted);
+            padding: 6px 10px;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        .list {
+            display: grid;
+            gap: 10px;
+            padding-left: 16px;
+        }
+
+        .list li {
+            color: var(--muted);
+        }
+
+        .pill {
+            padding: 4px 8px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: #0d1218;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .footer {
+            margin: 40px 0 20px;
+            color: var(--muted);
+            font-size: 13px;
+            text-align: center;
+        }
+
+        .gridish {
+            display: grid;
+            gap: 16px;
+        }
+
+        @media (min-width: 900px) {
+            .gridish.cols-3 {
+                grid-template-columns: 1.4fr 1fr 1fr;
+            }
+        }
+
+        .badge {
+            font-weight: 600;
+            color: #0f172a;
+            background: var(--brand);
+            padding: 4px 10px;
+            border-radius: 10px;
+        }
+
+        .muted {
+            color: var(--muted);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 14px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: #0f141b;
+            color: var(--text);
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            filter: brightness(1.05);
+        }
+
+        .btn.secondary {
+            background: transparent;
+            color: var(--muted);
+        }
+
+        .kbd {
+            border: 1px solid var(--border);
+            background: #0f141b;
+            padding: 2px 6px;
+            border-radius: 6px;
+            font-size: 12px;
+        }
+
+        .callout {
+            border: 1px dashed var(--border);
+            border-radius: 14px;
+            padding: 14px;
+            background: rgba(96, 165, 250, .05);
+        }
+
+        .small {
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="wrap" style="display:flex; align-items:center; justify-content:space-between; gap:16px;">
+            <div style="display:flex; align-items:center; gap:12px;">
+                <span class="badge">ALPHA</span>
+                <strong>Dev Workspace</strong>
+                <span class="tag"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M12 3v18m9-9H3" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                    </svg> scaffolding</span>
+                <span class="tag">previews</span>
+                <span class="tag">docs</span>
+            </div>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <button id="toggleTheme" class="btn secondary" title="Toggle theme">Toggle theme</button>
+                <a class="btn" href="#get-started">Get started</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="wrap">
+        <section class="hero">
+            <h1>Build · Preview · Ship — from one lightweight workspace landing</h1>
+            <p class="lead">This static page showcases <strong>what's in dev</strong>, available <strong>preview
+                    options</strong>, the proposed <strong>architecture</strong>, and quick links to
+                <strong>docs</strong> & scripts. Drop it at your repo root (<span class="kbd">/index.html</span>) and
+                keep stakeholders in the loop.</p>
+            <div class="row cols-3">
+                <div class="card">
+                    <div class="kpi"><span class="dot" title="dev online"></span><strong>Dev Services</strong></div>
+                    <p class="small">Web, API, and Storybook with HMR. Status reflects your config below.</p>
+                </div>
+                <div class="card">
+                    <div class="kpi"><span class="dot" style="background:var(--warn)"></span><strong>Preview</strong>
+                    </div>
+                    <p class="small">Share a public tunnel in a click (Cloudflare Tunnel / ngrok) when wired to your
+                        scripts.</p>
+                </div>
+                <div class="card">
+                    <div class="kpi"><span class="dot" style="background:var(--brand-2)"></span><strong>Docs</strong>
+                    </div>
+                    <p class="small">ADR decisions, quick start, and API references. Link them here for easy access.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="get-started" class="gridish cols-3" style="margin-top: 24px;">
+            <div class="card">
+                <h3>What’s in Dev</h3>
+                <ul class="list" id="devList"></ul>
+            </div>
+            <div class="card">
+                <h3>Preview Options</h3>
+                <ul class="list" id="previewList"></ul>
+                <div class="callout small" style="margin-top:10px;">Run your tunnel script and paste the public URLs
+                    below. This page will render badges automatically.</div>
+            </div>
+            <div class="card">
+                <h3>Quick Commands</h3>
+                <div class="code"><button class="copy" data-copy="make up && make web">Copy</button>
+                    <pre><code>make up && make web</code></pre>
+                </div>
+                <div class="code" style="margin-top:10px;"><button class="copy"
+                        data-copy="make api && make preview">Copy</button>
+                    <pre><code>make api && make preview</code></pre>
+                </div>
+                <p class="small muted" style="margin-top:8px;">Adjust to your scripts. Examples shown for convenience.
+                </p>
+            </div>
+        </section>
+
+        <section style="margin-top: 16px;">
+            <div class="tabs" role="tablist" aria-label="Details">
+                <button class="tab-btn" role="tab" aria-selected="true" aria-controls="panel-arch"
+                    id="tab-arch">Architecture</button>
+                <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-docs"
+                    id="tab-docs">Docs</button>
+                <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-scripts"
+                    id="tab-scripts">Scripts</button>
+                <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-road"
+                    id="tab-road">Roadmap</button>
+            </div>
+            <div id="panel-arch" class="tab-panel active" role="tabpanel" aria-labelledby="tab-arch" tabindex="0"
+                style="margin-top:12px;">
+                <div class="card">
+                    <h3>Proposed structure</h3>
+                    <div class="code"><button class="copy"
+                            data-copy="apps/\n  web/ (Vite)\n  api/ (optional)\npackages/\n  ui/ (Storybook)\nalpha/\n  templates/ + generators/\nscripts/\ndocs/decisions/\n">Copy</button>
+                        <pre><code>apps/
+  web/ (Vite)
+  api/ (optional)
+packages/
+  ui/ (Storybook)
+alpha/
+  templates/ + generators/
+scripts/
+docs/decisions/
+</code></pre>
+                    </div>
+                    <p class="small muted">Keep this minimal. You can expand later without breaking URLs shown here.</p>
+                </div>
+            </div>
+            <div id="panel-docs" class="tab-panel" role="tabpanel" aria-labelledby="tab-docs" tabindex="0"
+                style="margin-top:12px;">
+                <div class="card">
+                    <h3>Documentation Links</h3>
+                    <ul class="list" id="docsList"></ul>
+                    <p class="small muted">Point to your README, ADRs, API docs, and onboarding.</p>
+                </div>
+            </div>
+            <div id="panel-scripts" class="tab-panel" role="tabpanel" aria-labelledby="tab-scripts" tabindex="0"
+                style="margin-top:12px;">
+                <div class="card">
+                    <h3>Script Library</h3>
+                    <ul class="list" id="scriptsList"></ul>
+                </div>
+            </div>
+            <div id="panel-road" class="tab-panel" role="tabpanel" aria-labelledby="tab-road" tabindex="0"
+                style="margin-top:12px;">
+                <div class="card">
+                    <h3>Roadmap</h3>
+                    <ul class="list" id="roadmapList"></ul>
+                </div>
+            </div>
+        </section>
+
+        <section style="margin-top: 16px;">
+            <div class="row cols-2">
+                <div class="card">
+                    <h3>Public Preview URLs</h3>
+                    <ul class="list" id="urlsList"></ul>
+                    <p class="small muted">Populate via the config below after running your tunnel script (e.g.,
+                        Cloudflare Tunnel / ngrok).</p>
+                </div>
+                <div class="card">
+                    <h3>Status</h3>
+                    <ul class="list" id="statusList"></ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="card" style="margin-top:16px;">
+            <h3>Inline Config (edit & reload)</h3>
+            <p class="small muted">Adjust the <code>CONFIG</code> object in the script to brand this page, add docs,
+                scripts and preview URLs.</p>
+            <div class="code">
+                <pre><code>// See &lt;script&gt; tag below for CONFIG
+// Example:
+// previews: [
+//   { name: 'Web', url: 'https://example-1234.trycloudflare.com' },
+//   { name: 'API', url: 'https://api-example-1234.trycloudflare.com' }
+// ]
+</code></pre>
+            </div>
+        </section>
+
+        <p class="footer">Lightweight landing · No build tools · Drop-in file · Made for dev previews</p>
+    </main>
+
+    <script>
+        // ----- EDIT BELOW TO CUSTOMIZE -----
+        const CONFIG = {
+            brand: {
+                name: "Dev Workspace",
+                tagline: "Build · Preview · Ship",
+            },
+            dev: [
+                { name: "Web (Vite)", status: "online", note: "HMR enabled" },
+                { name: "API (optional)", status: "idle", note: "Start when needed" },
+                { name: "Storybook (UI)", status: "offline", note: "Run on demand" },
+            ],
+            previews: [
+                // Paste your tunnel URLs here once available
+                { name: "Web", url: "" },
+                { name: "API", url: "" },
+                { name: "Storybook", url: "" },
+            ],
+            docs: [
+                { label: "README", href: "./README.md" },
+                { label: "Decisions (ADR)", href: "./docs/decisions" },
+                { label: "API Reference", href: "./docs/api" },
+                { label: "Onboarding", href: "./docs/onboarding" },
+            ],
+            scripts: [
+                { label: "Start web", code: "make web" },
+                { label: "Start api", code: "make api" },
+                { label: "Preview (tunnel)", code: "make preview" },
+                { label: "Checks", code: "make checks" },
+            ],
+            roadmap: [
+                "Add deployments (staging → prod)",
+                "Wire preview auto-sync from CI",
+                "Add login-protected drafts",
+                "Connect error monitoring",
+            ],
+            publicUrls: [
+                // Same as previews but shown together here; leave empty strings until you have them
+                { label: "Web", href: "" },
+                { label: "API", href: "" },
+                { label: "Storybook", href: "" },
+            ],
+            status: [
+                { label: "Docker", value: "configured" },
+                { label: "Devcontainer", value: "ready" },
+                { label: "CI", value: "pending setup" },
+            ]
+        };
+        // ----- END CUSTOMIZATION -----
+
+        // Helpers
+        const el = (sel) => document.querySelector(sel);
+        const ul = (id, items) => {
+            const target = document.getElementById(id);
+            target.innerHTML = items.map(li => `<li>${li}</li>`).join("");
+        };
+        const badge = (text) => `<span class="pill">${text}</span>`;
+
+        // Populate Dev list
+        const devItems = CONFIG.dev.map(d => {
+            const color = d.status === 'online' ? 'var(--ok)' : d.status === 'offline' ? 'var(--danger)' : 'var(--warn)';
+            return `<strong>${d.name}</strong> — <span class="muted">${d.note || ''}</span> ${badge(`<span style=\"display:inline-flex;align-items:center;gap:6px;\"><span style=\"width:8px;height:8px;border-radius:999px;display:inline-block;background:${color}\"></span>${d.status}</span>`)}`;
+        });
+        ul('devList', devItems);
+
+        // Previews
+        const previewItems = CONFIG.previews.map(p => {
+            const linked = p.url ? `<a href="${p.url}" target="_blank" rel="noreferrer">Open</a>` : `<span class="muted">(pending)</span>`;
+            return `<strong>${p.name}</strong> — ${linked}`;
+        });
+        ul('previewList', previewItems);
+
+        // Docs
+        const docItems = CONFIG.docs.map(d => `<a href="${d.href}">${d.label}</a>`);
+        ul('docsList', docItems);
+
+        // Scripts
+        const scriptItems = CONFIG.scripts.map(s => `<div class="code"><button class="copy" data-copy="${s.code.replace(/&/g, '&amp;')}">Copy</button><pre><code>${s.code}</code></pre></div>`);
+        document.getElementById('scriptsList').innerHTML = scriptItems.join('');
+
+        // Roadmap
+        ul('roadmapList', CONFIG.roadmap.map(r => `• ${r}`));
+
+        // URLs + Status
+        const urlItems = CONFIG.publicUrls.map(u => u.href ? `<a href="${u.href}" target="_blank" rel="noreferrer">${u.label}</a>` : `<span class="muted">${u.label} (pending)</span>`);
+        ul('urlsList', urlItems);
+        ul('statusList', CONFIG.status.map(s => `<strong>${s.label}</strong>: <span class="muted">${s.value}</span>`));
+
+        // Copy buttons
+        document.addEventListener('click', (e) => {
+            const btn = e.target.closest('.copy');
+            if (!btn) return;
+            const text = btn.getAttribute('data-copy');
+            if (text) {
+                navigator.clipboard.writeText(text).then(() => {
+                    const prev = btn.textContent;
+                    btn.textContent = 'Copied';
+                    setTimeout(() => (btn.textContent = prev), 1200);
+                });
+            }
+        });
+
+        // Tabs
+        const tabs = Array.from(document.querySelectorAll('.tab-btn'));
+        const panels = Array.from(document.querySelectorAll('.tab-panel'));
+        tabs.forEach(t => t.addEventListener('click', () => {
+            tabs.forEach(x => x.setAttribute('aria-selected', 'false'));
+            t.setAttribute('aria-selected', 'true');
+            panels.forEach(p => p.classList.remove('active'));
+            const active = document.getElementById(t.getAttribute('aria-controls'));
+            active.classList.add('active');
+        }));
+
+        // Theme toggle (light/dark minimal)
+        const toggle = document.getElementById('toggleTheme');
+        let dark = true;
+        toggle.addEventListener('click', () => {
+            dark = !dark;
+            if (!dark) {
+                document.documentElement.style.setProperty('--bg', '#f6f8fb');
+                document.documentElement.style.setProperty('--elev', '#ffffff');
+                document.documentElement.style.setProperty('--text', '#0b1220');
+                document.documentElement.style.setProperty('--muted', '#475569');
+                document.documentElement.style.setProperty('--card', '#ffffff');
+                document.documentElement.style.setProperty('--border', '#e5e7eb');
+                document.body.style.background = 'linear-gradient(180deg, #fff, #f7fafc)';
+            } else {
+                document.documentElement.style.setProperty('--bg', '#0b0c10');
+                document.documentElement.style.setProperty('--elev', '#12151b');
+                document.documentElement.style.setProperty('--text', '#e6edf3');
+                document.documentElement.style.setProperty('--muted', '#9aa4b2');
+                document.documentElement.style.setProperty('--card', '#0f1319');
+                document.documentElement.style.setProperty('--border', '#1f2833');
+                document.body.style.background = 'radial-gradient(1200px 600px at 10% 0%, rgba(96,165,250,.08), transparent 60%), radial-gradient(1000px 500px at 90% 10%, rgba(110,231,183,.07), transparent 60%), var(--bg)';
+            }
+        });
+    </script>
+</body>
+
+</html>

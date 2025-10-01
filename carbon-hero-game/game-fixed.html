@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carbon Hero - Climate Adventure Game</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+        }
+        
+        /* Screen Management */
+        .screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .screen.active { display: flex; }
+        
+        /* Main Menu */
+        #main-menu {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .menu-container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 60px 40px;
+            border-radius: 30px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            max-width: 500px;
+            width: 100%;
+            animation: slideIn 0.5s ease;
+        }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .game-title {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            color: #2C3E50;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .game-subtitle {
+            font-size: 1.2rem;
+            color: #7F8C8D;
+            margin-bottom: 2rem;
+        }
+        
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 18px 30px;
+            margin: 15px 0;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+        
+        .btn-back {
+            background: #95a5a6;
+            color: white;
+        }
+        
+        /* Game Screen */
+        #game-screen {
+            background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);
+        }
+        
+        .game-container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+            max-width: 700px;
+            width: 100%;
+            animation: slideIn 0.5s ease;
+        }
+        
+        .hud {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 15px;
+            margin-bottom: 30px;
+            color: white;
+        }
+        
+        .carbon-score {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .level-badge {
+            font-size: 1.2rem;
+            padding: 8px 16px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+        }
+        
+        .scene-content {
+            margin: 30px 0;
+        }
+        
+        .scene-title {
+            font-size: 2rem;
+            color: #2C3E50;
+            margin-bottom: 1rem;
+        }
+        
+        .scene-description {
+            font-size: 1.1rem;
+            color: #34495E;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+        
+        .choices {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .choice-btn {
+            padding: 20px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .choice-btn:hover {
+            transform: translateX(5px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .choice-positive {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+        }
+        
+        .choice-negative {
+            background: linear-gradient(135deg, #ee0979 0%, #ff6a00 100%);
+            color: white;
+        }
+        
+        .choice-neutral {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+        }
+        
+        .feedback {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 12px;
+            font-size: 1rem;
+            line-height: 1.6;
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .feedback.positive {
+            background: #d4edda;
+            color: #155724;
+            border: 2px solid #28a745;
+        }
+        
+        .feedback.negative {
+            background: #f8d7da;
+            color: #721c24;
+            border: 2px solid #dc3545;
+        }
+        
+        .feedback.show { display: block; }
+        
+        /* Info Screen */
+        .info-container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 50px 40px;
+            border-radius: 30px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+            max-width: 600px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        .info-title {
+            font-size: 2.5rem;
+            color: #2C3E50;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        
+        .info-section {
+            margin: 25px 0;
+        }
+        
+        .info-section h3 {
+            color: #667eea;
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .info-section p {
+            color: #34495E;
+            line-height: 1.8;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .menu-container, .game-container, .info-container {
+                padding: 30px 20px;
+            }
+            
+            .game-title { font-size: 2rem; }
+            .scene-title { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Main Menu Screen -->
+    <div id="main-menu" class="screen active">
+        <div class="menu-container">
+            <h1 class="game-title">🌍 Carbon Hero</h1>
+            <p class="game-subtitle">Your Climate Adventure Begins</p>
+            <button class="btn btn-primary" onclick="game.startGame()">Start Adventure</button>
+            <button class="btn btn-secondary" onclick="game.showScreen('how-to-play')">How to Play</button>
+        </div>
+    </div>
+    
+    <!-- Game Screen -->
+    <div id="game-screen" class="screen">
+        <div class="game-container">
+            <div class="hud">
+                <div class="carbon-score">🌱 Score: <span id="score">50</span></div>
+                <div class="level-badge" id="level">🏠 Home</div>
+            </div>
+            
+            <div class="scene-content">
+                <h2 class="scene-title" id="scene-title">Loading...</h2>
+                <p class="scene-description" id="scene-description"></p>
+                
+                <div class="choices" id="choices"></div>
+                
+                <div class="feedback" id="feedback"></div>
+            </div>
+            
+            <button class="btn btn-back" onclick="game.showScreen('main-menu')">← Back to Menu</button>
+        </div>
+    </div>
+    
+    <!-- How to Play Screen -->
+    <div id="how-to-play" class="screen">
+        <div class="info-container">
+            <h2 class="info-title">🎮 How to Play</h2>
+            
+            <div class="info-section">
+                <h3>🌍 Your Mission</h3>
+                <p>Navigate through different scenes and make decisions that impact the planet's carbon footprint. Your choices determine the future of our climate!</p>
+            </div>
+            
+            <div class="info-section">
+                <h3>🌱 Carbon Score</h3>
+                <p>Start with 50 points. Eco-friendly choices increase your score, while harmful actions decrease it. Reach 100 to become a Climate Hero!</p>
+            </div>
+            
+            <div class="info-section">
+                <h3>💡 Learn & Play</h3>
+                <p>Each decision teaches real climate science. Make smart choices, learn about sustainability, and discover how your actions impact Earth.</p>
+            </div>
+            
+            <div class="info-section">
+                <h3>🎯 Game Progression</h3>
+                <p>Explore different locations: Home, Work, Shopping, and Transportation. Each scene presents unique environmental challenges.</p>
+            </div>
+            
+            <button class="btn btn-primary" onclick="game.showScreen('main-menu')">Got It!</button>
+        </div>
+    </div>
+
+    <script>
+        // Simple, accessible game engine
+        class CarbonHeroGame {
+            constructor() {
+                this.score = 50;
+                this.currentScene = 'home';
+                this.scenes = this.initScenes();
+                console.log('✅ Carbon Hero Game Loaded');
+            }
+            
+            initScenes() {
+                return {
+                    home: {
+                        title: "🏠 Welcome Home, Climate Hero!",
+                        description: "You're home after a long day. Time to make some eco-friendly choices!",
+                        level: "🏠 Home",
+                        choices: [
+                            {
+                                text: "💡 Replace old bulbs with LEDs (+15 points)",
+                                impact: 15,
+                                feedback: "Excellent! LED bulbs use 75% less energy and last 25 times longer than incandescent bulbs. You're preventing 1,000 kg of CO2 emissions per year!",
+                                type: "positive"
+                            },
+                            {
+                                text: "🌡️ Lower thermostat by 2°C (+10 points)",
+                                impact: 10,
+                                feedback: "Smart move! Reducing heating by just 2°C can cut energy use by 10% and save 350 kg of CO2 annually while saving money on bills.",
+                                type: "positive"
+                            },
+                            {
+                                text: "📺 Leave devices on standby (-5 points)",
+                                impact: -5,
+                                feedback: "Oops! Standby power drains 5-10% of residential energy. 'Vampire power' wastes electricity and adds unnecessary CO2 emissions.",
+                                type: "negative"
+                            }
+                        ]
+                    },
+                    work: {
+                        title: "🚗 Commute to Work",
+                        description: "How will you get to work today? Your transportation choice matters!",
+                        level: "🚗 Work",
+                        choices: [
+                            {
+                                text: "🚲 Bike to work (+20 points)",
+                                impact: 20,
+                                feedback: "Amazing! Cycling eliminates CO2 emissions, improves health, and reduces traffic. One year of biking prevents 1,500 kg of CO2!",
+                                type: "positive"
+                            },
+                            {
+                                text: "🚇 Take public transit (+15 points)",
+                                impact: 15,
+                                feedback: "Great choice! Public transport produces 45% less CO2 per passenger than driving alone. You're helping reduce traffic congestion too!",
+                                type: "positive"
+                            },
+                            {
+                                text: "🚙 Drive alone in SUV (-15 points)",
+                                impact: -15,
+                                feedback: "Not ideal. Driving alone in an SUV produces 4.6 tons of CO2 annually. Consider carpooling or switching to public transit!",
+                                type: "negative"
+                            }
+                        ]
+                    },
+                    shopping: {
+                        title: "🛒 Grocery Shopping",
+                        description: "At the supermarket. What's in your cart?",
+                        level: "🛒 Shopping",
+                        choices: [
+                            {
+                                text: "🥗 Buy local, seasonal produce (+15 points)",
+                                impact: 15,
+                                feedback: "Perfect! Local food travels 1,500 miles less on average, cutting transport emissions by 5-17%. Plus it's fresher and supports local farmers!",
+                                type: "positive"
+                            },
+                            {
+                                text: "♻️ Bring reusable bags (+10 points)",
+                                impact: 10,
+                                feedback: "Well done! One reusable bag prevents 500+ plastic bags from entering landfills. Plastic bags take 1,000 years to decompose!",
+                                type: "positive"
+                            },
+                            {
+                                text: "🥩 Buy imported beef (-10 points)",
+                                impact: -10,
+                                feedback: "Consider alternatives! Beef production generates 60 kg of CO2 per kg of meat - 7x more than chicken and 20x more than vegetables.",
+                                type: "negative"
+                            }
+                        ]
+                    },
+                    leisure: {
+                        title: "🌳 Weekend Plans",
+                        description: "The weekend is here! How will you spend your free time?",
+                        level: "🌳 Leisure",
+                        choices: [
+                            {
+                                text: "🌲 Plant trees in community garden (+25 points)",
+                                impact: 25,
+                                feedback: "Incredible! One tree absorbs 22 kg of CO2 per year. Over its lifetime, it'll capture 1 ton of CO2 while providing oxygen for two people!",
+                                type: "positive"
+                            },
+                            {
+                                text: "📚 Learn about climate science (+15 points)",
+                                impact: 15,
+                                feedback: "Knowledge is power! Understanding climate science helps you make informed decisions and inspire others to take action for our planet.",
+                                type: "positive"
+                            },
+                            {
+                                text: "✈️ Take short flight for shopping (-20 points)",
+                                impact: -20,
+                                feedback: "That's wasteful! Short flights produce 250g CO2 per km. A single round trip can equal months of car driving. Shop local instead!",
+                                type: "negative"
+                            }
+                        ]
+                    }
+                };
+            }
+            
+            startGame() {
+                this.score = 50;
+                this.currentScene = 'home';
+                this.showScreen('game-screen');
+                this.loadScene('home');
+            }
+            
+            loadScene(sceneName) {
+                const scene = this.scenes[sceneName];
+                if (!scene) {
+                    console.error('Scene not found:', sceneName);
+                    return;
+                }
+                
+                this.currentScene = sceneName;
+                
+                // Update UI
+                document.getElementById('scene-title').textContent = scene.title;
+                document.getElementById('scene-description').textContent = scene.description;
+                document.getElementById('level').textContent = scene.level;
+                
+                // Clear and populate choices
+                const choicesContainer = document.getElementById('choices');
+                choicesContainer.innerHTML = '';
+                
+                scene.choices.forEach((choice, index) => {
+                    const btn = document.createElement('button');
+                    btn.className = `choice-btn choice-${choice.type}`;
+                    btn.textContent = choice.text;
+                    btn.onclick = () => this.makeChoice(choice);
+                    choicesContainer.appendChild(btn);
+                });
+                
+                // Hide feedback
+                const feedback = document.getElementById('feedback');
+                feedback.classList.remove('show');
+            }
+            
+            makeChoice(choice) {
+                // Update score
+                this.score = Math.max(0, Math.min(100, this.score + choice.impact));
+                document.getElementById('score').textContent = this.score;
+                
+                // Show feedback
+                const feedback = document.getElementById('feedback');
+                feedback.textContent = choice.feedback;
+                feedback.className = `feedback ${choice.type} show`;
+                
+                // Check win/lose conditions
+                setTimeout(() => {
+                    if (this.score >= 100) {
+                        this.showVictory();
+                    } else if (this.score <= 0) {
+                        this.showGameOver();
+                    } else {
+                        // Progress to next scene
+                        this.progressToNextScene();
+                    }
+                }, 3000);
+            }
+            
+            progressToNextScene() {
+                const sceneOrder = ['home', 'work', 'shopping', 'leisure'];
+                const currentIndex = sceneOrder.indexOf(this.currentScene);
+                const nextIndex = (currentIndex + 1) % sceneOrder.length;
+                
+                setTimeout(() => {
+                    this.loadScene(sceneOrder[nextIndex]);
+                }, 1000);
+            }
+            
+            showVictory() {
+                const feedback = document.getElementById('feedback');
+                feedback.className = 'feedback positive show';
+                feedback.innerHTML = `
+                    <h3>🎉 CLIMATE HERO ACHIEVED! 🎉</h3>
+                    <p>Congratulations! You've mastered sustainable living with a perfect score of 100!</p>
+                    <p>Your choices show deep understanding of environmental impact. Keep making these smart decisions in real life!</p>
+                    <button class="btn btn-primary" style="margin-top: 15px;" onclick="game.startGame()">Play Again</button>
+                `;
+            }
+            
+            showGameOver() {
+                const feedback = document.getElementById('feedback');
+                feedback.className = 'feedback negative show';
+                feedback.innerHTML = `
+                    <h3>🌍 Earth Needs Your Help!</h3>
+                    <p>Your carbon score reached 0. But don't give up! Every expert started as a beginner.</p>
+                    <p>Learn from your choices and try again. Small changes make a big difference!</p>
+                    <button class="btn btn-primary" style="margin-top: 15px;" onclick="game.startGame()">Try Again</button>
+                `;
+            }
+            
+            showScreen(screenId) {
+                // Hide all screens
+                document.querySelectorAll('.screen').forEach(screen => {
+                    screen.classList.remove('active');
+                });
+                
+                // Show requested screen
+                const targetScreen = document.getElementById(screenId);
+                if (targetScreen) {
+                    targetScreen.classList.add('active');
+                } else {
+                    console.error('Screen not found:', screenId);
+                }
+            }
+        }
+        
+        // Initialize game immediately
+        const game = new CarbonHeroGame();
+        
+        // Make game accessible globally
+        window.game = game;
+        
+        console.log('🌍 Carbon Hero is ready to play!');
+        console.log('Type game.startGame() in console to begin');
+    </script>
+</body>
+</html>

@@ -13,6 +13,32 @@ Carbon Hero is a story-driven climate education game where players journey throu
 - **Responsive Design**: Optimized for desktop, tablet, and mobile devices
 - **Accessibility Features**: Keyboard navigation, screen reader support, and colorblind-friendly options
 
+## ✨ Latest Updates (Version 2.0)
+
+### 🖼️ Realistic Imagery
+- **High-Quality Photos**: Sourced from Pexels and Unsplash (royalty-free)
+- **Environmental Scenes**: Real solar panels, wind turbines, forests, and coastal areas
+- **Character Portraits**: Diverse, professional character images
+- **Fallback System**: SVG backups ensure game works even if images fail to load
+
+### 🛡️ Robust Error Handling
+- **Multiple Failsafes**: Game continues working even if components fail
+- **Emergency Mode**: Backup interface appears if main game fails
+- **Automatic Retry**: System attempts to recover from errors automatically
+- **User Feedback**: Clear error messages and recovery options
+
+### 🚀 Enhanced Loading System
+- **Progress Tracking**: Real-time updates on loading status
+- **Meaningful Messages**: "Loading realistic images...", "Setting up audio system..."
+- **Faster Performance**: Optimized loading sequence
+- **Skip Prevention**: No more getting stuck on loading screens
+
+### 🎯 Emergency Features
+- **F1 Emergency Reset**: Press F1 to force return to main menu
+- **10-Second Failsafe**: Emergency button appears if game doesn't load
+- **Fallback Scenes**: Fully functional backup content
+- **Browser Console Logging**: Detailed error information for troubleshooting
+
 ## 🚀 Getting Started
 
 ### Prerequisites

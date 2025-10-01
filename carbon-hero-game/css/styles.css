@@ -74,6 +74,8 @@ body {
     animation: shimmer 2s infinite;
 }
 
+
+
 @keyframes pulse {
     0%, 100% { transform: scale(1); }
     50% { transform: scale(1.05); }
@@ -309,6 +311,7 @@ body {
     height: 100%;
     position: relative;
     overflow: hidden;
+    z-index: 1;
 }
 
 /* Scene Styles */
@@ -323,6 +326,7 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
+    z-index: 2;
 }
 
 .scene-home {

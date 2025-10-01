@@ -9,6 +9,8 @@ class SceneManager {
 
     loadScene(sceneId) {
         console.log(`🎬 Loading scene: ${sceneId}`);
+        console.log('Scene container:', this.sceneContainer);
+        console.log('Game data:', this.gameEngine.gameData);
         
         const sceneData = this.gameEngine.gameData.scenes[sceneId];
         if (!sceneData) {
@@ -16,6 +18,8 @@ class SceneManager {
             return;
         }
 
+        console.log('Scene data found:', sceneData);
+        
         // Perform scene transition
         this.transitionToScene(sceneData, sceneId);
     }
@@ -50,22 +54,37 @@ class SceneManager {
     }
 
     createSceneElement(sceneData, sceneId) {
+        console.log('Creating scene element for:', sceneId, sceneData);
+        
         // Create main scene element
         const sceneElement = document.createElement('div');
         sceneElement.className = `scene ${sceneData.background}`;
         sceneElement.id = `scene-${sceneId}`;
         
+        // Apply realistic background image
+        if (this.gameEngine.imageManager) {
+            this.gameEngine.imageManager.applyImageToScene(sceneElement, sceneId);
+        }
+        
+        console.log('Scene element created:', sceneElement);
+        
         // Add background effects based on scene type
         this.addBackgroundEffects(sceneElement, sceneId);
         
-        // Create scene content
+        // Create scene content with enhanced styling
         const contentElement = document.createElement('div');
         contentElement.className = 'scene-content';
+        contentElement.style.cssText += `
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(76, 175, 80, 0.3);
+        `;
         
         // Add scene title and description
         const titleElement = document.createElement('h1');
         titleElement.className = 'scene-title';
         titleElement.textContent = sceneData.title;
+        titleElement.style.textShadow = '2px 2px 4px rgba(0,0,0,0.3)';
         
         const descriptionElement = document.createElement('p');
         descriptionElement.className = 'scene-description';
@@ -79,6 +98,8 @@ class SceneManager {
         
         sceneElement.appendChild(contentElement);
         this.sceneContainer.appendChild(sceneElement);
+        
+        console.log('Scene element added to container. Container children:', this.sceneContainer.children.length);
         
         // Trigger scene-specific animations
         this.animateSceneEntry(sceneElement, sceneId);

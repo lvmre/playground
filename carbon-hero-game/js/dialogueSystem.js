@@ -25,15 +25,27 @@ class DialogueSystem {
     showDialogue(characterId, characterName, text, choices = []) {
         console.log(`💬 Showing dialogue from ${characterName}`);
         
-        // Set character portrait
-        const characterImageSrc = this.gameEngine.gameData.characters[characterId];
-        if (characterImageSrc) {
-            this.characterImage.src = characterImageSrc;
-            this.characterImage.alt = characterName;
+        // Set character portrait with realistic image
+        if (this.gameEngine.imageManager) {
+            const portraitCSS = this.gameEngine.imageManager.getCharacterPortraitCSS(characterId);
+            this.characterImage.style.cssText = portraitCSS;
+            this.characterImage.style.display = 'block';
+        } else {
+            // Fallback to game data images
+            const characterImageSrc = this.gameEngine.gameData.characters[characterId];
+            if (characterImageSrc) {
+                this.characterImage.src = characterImageSrc;
+                this.characterImage.alt = characterName;
+            }
         }
         
-        // Set character name
+        // Set character name with enhanced styling
         this.characterName.textContent = characterName;
+        this.characterName.style.cssText += `
+            color: #2C3E50;
+            font-weight: bold;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        `;
         
         // Clear previous content
         this.dialogueText.textContent = '';
@@ -43,8 +55,13 @@ class DialogueSystem {
         // Store choices for later
         this.currentChoices = choices;
         
-        // Show dialogue box
+        // Show dialogue box with enhanced styling
         this.dialogueBox.classList.remove('hidden');
+        this.dialogueBox.style.cssText += `
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(15px);
+            border-top: 3px solid #4CAF50;
+        `;
         
         // Start typewriter effect
         this.typewriterEffect(text, () => {

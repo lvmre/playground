@@ -7,10 +7,21 @@
     
     // Global game instance
     let game = null;
+    let initializationAttempts = 0;
+    const maxInitAttempts = 3;
     
-    // Initialize game when DOM is ready
+    // Initialize game when DOM is ready with retry mechanism
     function initializeGame() {
+        initializationAttempts++;
+        
         try {
+            console.log(`🚀 Initialization attempt ${initializationAttempts}/${maxInitAttempts}`);
+            
+            // Ensure all required classes are available
+            if (typeof GameEngine === 'undefined') {
+                throw new Error('GameEngine class not found');
+            }
+            
             // Create game engine instance
             game = new GameEngine();
             
@@ -32,9 +43,21 @@
             // Add touch/mouse event optimization
             setupInputOptimization();
             
+            // Add emergency reset function
+            window.resetGame = function() {
+                location.reload();
+            };
+            
         } catch (error) {
-            console.error('❌ Failed to initialize game:', error);
-            showErrorMessage('Failed to initialize the game. Please refresh the page and try again.');
+            console.error(`❌ Failed to initialize game (attempt ${initializationAttempts}):`, error);
+            
+            if (initializationAttempts < maxInitAttempts) {
+                console.log('🔄 Retrying initialization in 2 seconds...');
+                setTimeout(initializeGame, 2000);
+            } else {
+                showErrorMessage('Failed to initialize the game after multiple attempts. Please refresh the page.');
+                createEmergencyInterface();
+            }
         }
     }
     
@@ -76,17 +99,96 @@
             max-width: 400px;
             text-align: center;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            font-family: Arial, sans-serif;
         `;
-        errorDiv.textContent = message;
+        errorDiv.innerHTML = `
+            <div>${message}</div>
+            <button onclick="location.reload()" style="
+                margin-top: 10px;
+                padding: 8px 16px;
+                background: white;
+                color: #ff6b6b;
+                border: none;
+                border-radius: 5px;
+                cursor: pointer;
+                font-weight: bold;
+            ">🔄 Refresh Game</button>
+        `;
         
         document.body.appendChild(errorDiv);
         
-        // Auto-remove after 5 seconds
+        // Auto-remove after 10 seconds
         setTimeout(() => {
             if (document.body.contains(errorDiv)) {
                 document.body.removeChild(errorDiv);
             }
-        }, 5000);
+        }, 10000);
+    }
+    
+    function createEmergencyInterface() {
+        const emergencyDiv = document.createElement('div');
+        emergencyDiv.style.cssText = `
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            font-family: Arial, sans-serif;
+        `;
+        
+        emergencyDiv.innerHTML = `
+            <div style="text-align: center; max-width: 500px; padding: 2rem;">
+                <h1 style="font-size: 3rem; margin-bottom: 1rem;">🌍 Carbon Hero</h1>
+                <h2 style="color: #ffeb3b; margin-bottom: 2rem;">Emergency Mode</h2>
+                <p style="font-size: 1.2rem; margin-bottom: 2rem; line-height: 1.6;">
+                    The game encountered initialization issues. You can try refreshing the page or
+                    access the basic climate education content below.
+                </p>
+                <div style="display: flex; flex-direction: column; gap: 1rem; max-width: 300px; margin: 0 auto;">
+                    <button onclick="location.reload()" style="
+                        padding: 1rem 2rem;
+                        background: #4CAF50;
+                        color: white;
+                        border: none;
+                        border-radius: 10px;
+                        font-size: 1.1rem;
+                        cursor: pointer;
+                        transition: background 0.3s;
+                    " onmouseover="this.style.background='#45a049'" onmouseout="this.style.background='#4CAF50'">
+                        🔄 Refresh Game
+                    </button>
+                    <button onclick="showClimateInfo()" style="
+                        padding: 1rem 2rem;
+                        background: #2196F3;
+                        color: white;
+                        border: none;
+                        border-radius: 10px;
+                        font-size: 1.1rem;
+                        cursor: pointer;
+                        transition: background 0.3s;
+                    " onmouseover="this.style.background='#1976D2'" onmouseout="this.style.background='#2196F3'">
+                        📚 Climate Education
+                    </button>
+                </div>
+            </div>
+        `;
+        
+        document.body.appendChild(emergencyDiv);
+        
+        window.showClimateInfo = function() {
+            alert(`🌍 Quick Climate Facts:\n\n` +
+                  `• Transportation accounts for 29% of US greenhouse gas emissions\n` +
+                  `• Buildings use 40% of total energy consumption\n` +
+                  `• Renewable energy is now the cheapest power source\n` +
+                  `• Small daily actions can reduce your carbon footprint by 20-30%\n\n` +
+                  `Visit EPA.gov or IPCC.ch for more information!`);
+        };
     }
     
     // Handle page visibility changes (for audio management)
@@ -189,6 +291,16 @@
                     if (confirm('Are you sure you want to reset the game? All progress will be lost.')) {
                         game.resetGame();
                     }
+                }
+                break;
+                
+            case 'F1':
+                // Emergency: Force show main menu
+                event.preventDefault();
+                if (game) {
+                    game.showScreen('main-menu');
+                    document.getElementById('emergency-menu').style.display = 'none';
+                    console.log('F1 pressed: Forced main menu to show');
                 }
                 break;
         }

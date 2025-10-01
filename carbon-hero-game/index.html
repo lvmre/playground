@@ -40,6 +40,13 @@
             </div>
         </div>
 
+        <!-- Emergency Menu Access (fallback) -->
+        <div id="emergency-menu" style="position: fixed; top: 10px; right: 10px; z-index: 9999; display: none;">
+            <button id="force-menu-btn" class="btn btn-primary" style="background: #ff6b6b; border-color: #ff6b6b;">
+                🚨 Show Menu
+            </button>
+        </div>
+
         <!-- Game HUD -->
         <div id="game-hud" class="hud hidden">
             <div class="hud-top">
@@ -173,6 +180,7 @@
 
     <!-- Scripts -->
     <script src="js/gameData.js"></script>
+    <script src="js/imageManager.js"></script>
     <script src="js/gameEngine.js"></script>
     <script src="js/sceneManager.js"></script>
     <script src="js/dialogueSystem.js"></script>

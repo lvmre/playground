@@ -321,11 +321,10 @@
 
     <main class="wrap">
         <section class="hero">
-            <h1>Build · Preview · Ship — from one lightweight workspace landing</h1>
-            <p class="lead">This static page showcases <strong>what's in dev</strong>, available <strong>preview
+            <h1>🌍 Carbon Hero Game + Dev Workspace</h1>
+            <p class="lead">Play our <strong>interactive climate education game</strong> and explore what's in development. This workspace showcases <strong>what's in dev</strong>, available <strong>preview
                     options</strong>, the proposed <strong>architecture</strong>, and quick links to
-                <strong>docs</strong> & scripts. Drop it at your repo root (<span class="kbd">/index.html</span>) and
-                keep stakeholders in the loop.</p>
+                <strong>docs</strong> & scripts.</p>
             <div class="row cols-3">
                 <div class="card">
                     <div class="kpi"><span class="dot" title="dev online"></span><strong>Dev Services</strong></div>
@@ -341,6 +340,44 @@
                     <div class="kpi"><span class="dot" style="background:var(--brand-2)"></span><strong>Docs</strong>
                     </div>
                     <p class="small">ADR decisions, quick start, and API references. Link them here for easy access.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured: Carbon Hero Game -->
+        <section class="card" style="margin-top: 24px; background: linear-gradient(135deg, rgba(110, 231, 183, .1), rgba(96, 165, 250, .08)); border: 1px solid var(--brand);">
+            <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 16px;">
+                <span style="font-size: 2rem;">🌍</span>
+                <div>
+                    <h2 style="margin: 0; color: var(--brand);">Carbon Hero - Climate Adventure Game</h2>
+                    <p style="margin: 4px 0 0; color: var(--muted);">Interactive climate education through storytelling and gameplay</p>
+                </div>
+                <a href="./carbon-hero-game/" class="btn" style="margin-left: auto; background: var(--brand); color: #0f172a; border-color: var(--brand);">🎮 Play Now</a>
+            </div>
+            <div class="row cols-3">
+                <div style="display: flex; align-items: center; gap: 8px;">
+                    <span style="color: var(--brand);">⚡</span>
+                    <span class="small">Quiz Challenges</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 8px;">
+                    <span style="color: var(--brand);">🏆</span>
+                    <span class="small">Achievement System</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 8px;">
+                    <span style="color: var(--brand);">📱</span>
+                    <span class="small">Mobile Responsive</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 8px;">
+                    <span style="color: var(--brand);">🌱</span>
+                    <span class="small">Real Climate Science</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 8px;">
+                    <span style="color: var(--brand);">♿</span>
+                    <span class="small">Accessibility Features</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 8px;">
+                    <span style="color: var(--brand);">🎵</span>
+                    <span class="small">Adaptive Audio</span>
                 </div>
             </div>
         </section>
@@ -466,23 +503,27 @@ docs/decisions/
                 tagline: "Build · Preview · Ship",
             },
             dev: [
+                { name: "Carbon Hero Game", status: "online", note: "Climate education game" },
                 { name: "Web (Vite)", status: "online", note: "HMR enabled" },
                 { name: "API (optional)", status: "idle", note: "Start when needed" },
                 { name: "Storybook (UI)", status: "offline", note: "Run on demand" },
             ],
             previews: [
                 // Paste your tunnel URLs here once available
+                { name: "Carbon Hero Game", url: "./carbon-hero-game/" },
                 { name: "Web", url: "" },
                 { name: "API", url: "" },
                 { name: "Storybook", url: "" },
             ],
             docs: [
+                { label: "Carbon Hero Game README", href: "./carbon-hero-game/README.md" },
                 { label: "README", href: "./README.md" },
                 { label: "Decisions (ADR)", href: "./docs/decisions" },
                 { label: "API Reference", href: "./docs/api" },
                 { label: "Onboarding", href: "./docs/onboarding" },
             ],
             scripts: [
+                { label: "Play Carbon Hero", code: "open http://localhost/GitHub/playground/carbon-hero-game/" },
                 { label: "Start web", code: "make web" },
                 { label: "Start api", code: "make api" },
                 { label: "Preview (tunnel)", code: "make preview" },
@@ -496,6 +537,7 @@ docs/decisions/
             ],
             publicUrls: [
                 // Same as previews but shown together here; leave empty strings until you have them
+                { label: "Carbon Hero Game", href: "./carbon-hero-game/" },
                 { label: "Web", href: "" },
                 { label: "API", href: "" },
                 { label: "Storybook", href: "" },

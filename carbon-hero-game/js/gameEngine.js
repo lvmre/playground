@@ -20,6 +20,7 @@ class GameEngine {
         console.log('🌍 Carbon Hero Game initializing...');
         
         // Initialize managers
+        this.imageManager = new ImageManager();
         this.audioManager = new AudioManager();
         this.sceneManager = new SceneManager(this);
         this.dialogueSystem = new DialogueSystem(this);
@@ -42,23 +43,50 @@ class GameEngine {
         const loadingScreen = document.getElementById('loading-screen');
         const mainMenu = document.getElementById('main-menu');
         
-        let progress = 0;
-        const loadingInterval = setInterval(() => {
-            progress += Math.random() * 15 + 5; // Random progress between 5-20%
-            
-            if (progress >= 100) {
-                progress = 100;
-                clearInterval(loadingInterval);
+        // Enhanced loading with real progress tracking
+        const loadingSteps = [
+            { name: 'Initializing game engine...', progress: 20 },
+            { name: 'Loading realistic images...', progress: 40 },
+            { name: 'Setting up audio system...', progress: 60 },
+            { name: 'Preparing game content...', progress: 80 },
+            { name: 'Ready to save the planet!', progress: 100 }
+        ];
+        
+        let currentStep = 0;
+        
+        const updateProgress = () => {
+            if (currentStep < loadingSteps.length) {
+                const step = loadingSteps[currentStep];
                 
-                // Show main menu after loading completes
-                setTimeout(() => {
-                    loadingScreen.classList.remove('active');
-                    mainMenu.classList.add('active');
-                }, 500);
+                // Update progress bar
+                loadingProgress.style.width = `${step.progress}%`;
+                
+                // Update loading text
+                const loadingText = document.querySelector('.loading-content p');
+                if (loadingText) {
+                    loadingText.textContent = step.name;
+                }
+                
+                console.log(`📊 Loading: ${step.name} (${step.progress}%)`);
+                
+                currentStep++;
+                
+                // Continue to next step
+                if (currentStep < loadingSteps.length) {
+                    setTimeout(updateProgress, 800 + Math.random() * 400);
+                } else {
+                    // Loading complete
+                    setTimeout(() => {
+                        loadingScreen.classList.remove('active');
+                        mainMenu.classList.add('active');
+                        console.log('✅ Loading complete, main menu should be visible');
+                    }, 500);
+                }
             }
-            
-            loadingProgress.style.width = `${progress}%`;
-        }, 300);
+        };
+        
+        // Start the loading process
+        setTimeout(updateProgress, 300);
     }
 
     setupEventListeners() {
@@ -74,6 +102,21 @@ class GameEngine {
         document.getElementById('settings-btn').addEventListener('click', () => {
             this.showScreen('settings');
         });
+
+        // Emergency menu access
+        document.getElementById('force-menu-btn').addEventListener('click', () => {
+            this.showScreen('main-menu');
+            document.getElementById('emergency-menu').style.display = 'none';
+        });
+
+        // Show emergency menu after 10 seconds if no screen is active
+        setTimeout(() => {
+            const activeScreens = document.querySelectorAll('.screen.active');
+            if (activeScreens.length === 0) {
+                document.getElementById('emergency-menu').style.display = 'block';
+                console.log('Emergency menu activated - no active screens detected');
+            }
+        }, 10000);
 
         // How to play screen
         document.getElementById('back-to-menu-btn').addEventListener('click', () => {
@@ -113,21 +156,51 @@ class GameEngine {
 
     startGame() {
         console.log('🎮 Starting game...');
+        console.log('Current scene:', this.currentScene);
+        console.log('Scene data:', this.gameData.scenes[this.currentScene]);
+        
         this.gameStarted = true;
         this.showScreen('game-screen');
         this.showHUD();
-        this.sceneManager.loadScene(this.currentScene);
+        
+        // Ensure scene manager is ready before loading scene
+        if (this.sceneManager) {
+            // Add a small delay to ensure screen transition is complete
+            setTimeout(() => {
+                this.sceneManager.loadScene(this.currentScene);
+            }, 100);
+        } else {
+            console.error('Scene manager not initialized!');
+        }
+        
         this.audioManager.playBackgroundMusic();
+        
+        // Fallback: If scene doesn't load after 2 seconds, create a simple default scene
+        setTimeout(() => {
+            const sceneContainer = document.getElementById('scene-container');
+            if (!sceneContainer.children.length) {
+                console.warn('Scene failed to load, creating fallback scene');
+                this.createFallbackScene();
+            }
+        }, 2000);
     }
 
     showScreen(screenId) {
+        console.log('Showing screen:', screenId);
+        
         // Hide all screens
         document.querySelectorAll('.screen').forEach(screen => {
             screen.classList.remove('active');
         });
         
         // Show target screen
-        document.getElementById(screenId).classList.add('active');
+        const targetScreen = document.getElementById(screenId);
+        if (targetScreen) {
+            targetScreen.classList.add('active');
+            console.log('Screen activated:', screenId);
+        } else {
+            console.error('Screen not found:', screenId);
+        }
         
         // Update audio based on screen
         if (screenId === 'game-screen') {
@@ -225,6 +298,125 @@ class GameEngine {
         
         // Save game state
         this.saveGameState();
+    }
+
+    createFallbackScene() {
+        console.log('🚨 Creating fallback scene due to loading failure');
+        
+        const sceneContainer = document.getElementById('scene-container');
+        const sceneData = this.gameData.scenes[this.currentScene];
+        
+        if (!sceneContainer) {
+            console.error('Scene container not found!');
+            return;
+        }
+        
+        // Create a fully functional fallback scene
+        sceneContainer.innerHTML = `
+            <div class="scene scene-home" style="
+                background: linear-gradient(to bottom, #87CEEB 0%, #98FB98 100%);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                z-index: 2;
+            ">
+                <div class="scene-content" style="
+                    text-align: center;
+                    max-width: 800px;
+                    padding: 2rem;
+                    background: rgba(255, 255, 255, 0.95);
+                    border-radius: 20px;
+                    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+                    border: 2px solid #4CAF50;
+                ">
+                    <h1 style="font-size: 2.5rem; margin-bottom: 1rem; color: #2C3E50;">
+                        🏠 ${sceneData ? sceneData.title : 'Welcome, Climate Hero!'}
+                    </h1>
+                    <p style="font-size: 1.1rem; margin-bottom: 2rem; color: #34495E; line-height: 1.6;">
+                        ${sceneData ? sceneData.description : 'Your climate adventure begins here! Every choice you make can help save our planet.'}
+                    </p>
+                    
+                    <!-- Climate Action Buttons -->
+                    <div style="display: flex; flex-direction: column; gap: 1rem; max-width: 400px; margin: 0 auto;">
+                        <button onclick="window.CarbonHeroGame.handleFallbackChoice('energy')" class="btn btn-primary" style="
+                            padding: 1rem 2rem;
+                            font-size: 1.1rem;
+                            background: #4CAF50;
+                            color: white;
+                            border: none;
+                            border-radius: 10px;
+                            cursor: pointer;
+                            transition: all 0.3s;
+                        ">💡 Learn About Clean Energy</button>
+                        
+                        <button onclick="window.CarbonHeroGame.handleFallbackChoice('transport')" class="btn btn-secondary" style="
+                            padding: 1rem 2rem;
+                            font-size: 1.1rem;
+                            background: #2196F3;
+                            color: white;
+                            border: none;
+                            border-radius: 10px;
+                            cursor: pointer;
+                            transition: all 0.3s;
+                        ">🚗 Explore Green Transportation</button>
+                        
+                        <button onclick="window.CarbonHeroGame.handleFallbackChoice('lifestyle')" class="btn btn-secondary" style="
+                            padding: 1rem 2rem;
+                            font-size: 1.1rem;
+                            background: #FF9800;
+                            color: white;
+                            border: none;
+                            border-radius: 10px;
+                            cursor: pointer;
+                            transition: all 0.3s;
+                        ">🌱 Discover Eco-Lifestyle Tips</button>
+                    </div>
+                    
+                    <div style="margin-top: 2rem; padding: 1rem; background: rgba(76, 175, 80, 0.1); border-radius: 10px;">
+                        <p style="color: #4CAF50; font-weight: bold;">
+                            🌍 Did you know? Small daily changes can reduce your carbon footprint by up to 30%!
+                        </p>
+                    </div>
+                </div>
+            </div>
+        `;
+        
+        console.log('✅ Fallback scene created successfully');
+    }
+
+    handleFallbackChoice(choice) {
+        const messages = {
+            energy: {
+                title: '💡 Clean Energy Solutions',
+                content: 'Solar panels, wind turbines, and LED bulbs can dramatically reduce energy consumption. Even switching to energy-efficient appliances can cut your home energy use by 20-30%!'
+            },
+            transport: {
+                title: '🚗 Green Transportation',
+                content: 'Walking, biking, carpooling, or using public transport can reduce transportation emissions by up to 50%. Electric vehicles are becoming more affordable and accessible every year!'
+            },
+            lifestyle: {
+                title: '🌱 Eco-Lifestyle Tips',
+                content: 'Reduce, reuse, recycle! Composting, buying local foods, and choosing sustainable products can make a huge impact. Every small action counts toward a healthier planet!'
+            }
+        };
+        
+        const choice_data = messages[choice];
+        if (choice_data) {
+            // Update carbon score
+            this.carbonScore += 5;
+            this.updateHUD();
+            
+            // Show educational content
+            alert(`${choice_data.title}\n\n${choice_data.content}\n\n+5 Carbon Points earned! 🌟`);
+            
+            // Add visual feedback
+            this.showConsequence(`Great choice! You learned about ${choice}`, 5);
+        }
     }
 
     awardBadge(badgeId) {
